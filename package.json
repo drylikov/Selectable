@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/philipwalton/selectable.git"
+    "url": "git://github.com/drylikov/selectable.git"
   },
   "keywords": [
     "getSelection",
@@ -18,12 +18,12 @@
     "content",
     "editable"
   ],
-  "author": "philipwalton",
+  "author": "drylikov",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/philipwalton/selectable/issues"
+    "url": "https://github.com/drylikov/selectable/issues"
   },
-  "homepage": "https://github.com/philipwalton/selectable",
+  "homepage": "https://github.com/drylikov/selectable",
   "devDependencies": {
     "browserify": "^10.1.3",
     "gulp": "^3.8.11",
