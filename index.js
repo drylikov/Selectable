@@ -7,12 +7,11 @@ function Selectable(root) {
 
 
 /**
- * Gets the instances root element's text selection start and end index. The
+ * Gets the instance's root element's text selection start and end index. The
  * indexes are based on the text content, regardless of the HTML structure.
- * @return {{startIndex: number, endIndex: number}}
+ * @return {{startIndex: number|null, endIndex: number|null}}
  */
 Selectable.prototype.get = function() {
-
   var index = 0;
   var startIndex;
   var endIndex;
@@ -20,8 +19,8 @@ Selectable.prototype.get = function() {
   var treeWalker = createTextNodeTreeWalker(this.root);
   var node = treeWalker.firstChild();
 
-  // Make sure the selection is inside of root.
-  if (!this.root.contains(selection.anchorNode)) {
+  // Make sure there is a selection inside root.
+  if (!selection.rangeCount || !this.root.contains(selection.anchorNode)) {
     return {startIndex: null, endIndex: null};
   }
 
@@ -37,16 +36,19 @@ Selectable.prototype.get = function() {
     }
     if (node == selection.focusNode) {
       endIndex = index + selection.focusOffset;
+    }
+    if (startIndex !== undefined && endIndex !== undefined) {
       break;
     }
     index += node.length;
     node = treeWalker.nextNode();
   }
+
   return {
     startIndex: Math.min(startIndex, endIndex),
     endIndex: Math.max(startIndex, endIndex)
   };
-}
+};
 
 
 /**
@@ -54,14 +56,13 @@ Selectable.prototype.get = function() {
  * specified by the start and end index values. The indexes correspond to
  * the text content of the element, regardless of what its actual HTML
  * content is.
- * @param {Number} startIndex The starting point of the selection.
- * @param {Number} endIndex The ending point of the selection. If omitted,
+ * @param {number} startIndex The starting point of the selection.
+ * @param {number} [endIndex] The ending point of the selection. If omitted,
  *     the startIndex is used.
  */
 Selectable.prototype.set = function(startIndex, endIndex) {
-
   // `endIndex` is optional.
-  if (!endIndex) endIndex = startIndex;
+  if (endIndex === undefined) endIndex = startIndex;
 
   var index = 0;
   var length = this.root.textContent.length;
@@ -94,7 +95,7 @@ Selectable.prototype.set = function(startIndex, endIndex) {
 
 
 /**
- * Create an instance of a TreeWalker the only traverses text nodes.
+ * Create an instance of a TreeWalker that only traverses text nodes.
  * @return {TreeWalker} The new instance.
  */
 function createTextNodeTreeWalker(element) {
