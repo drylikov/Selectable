@@ -1,29 +1,35 @@
 {
   "name": "selectable",
   "version": "0.1.0",
-  "description": "Easily get and set the text selection with an HTML element.",
+  "description": "Lightweight JavaScript utility to easily get and set text selection inside HTML elements.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "build/selectable.min.js"
+  ],
   "scripts": {
     "build": "gulp",
-    "watch": "gulp watch"
+    "watch": "gulp watch",
+    "check": "node --check index.js"
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/drylikov/selectable.git"
+    "url": "https://github.com/drylikov/Selectable.git"
   },
   "keywords": [
     "getSelection",
     "selection",
     "range",
     "contenteditable",
-    "content",
-    "editable"
+    "dom",
+    "javascript"
   ],
-  "author": "drylikov",
+  "author": "Denis Rylikov",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/drylikov/selectable/issues"
+    "url": "https://github.com/drylikov/Selectable/issues"
   },
-  "homepage": "https://github.com/drylikov/selectable",
+  "homepage": "https://github.com/drylikov/Selectable",
   "devDependencies": {
     "browserify": "^10.1.3",
     "gulp": "^3.8.11",
